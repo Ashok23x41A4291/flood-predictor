@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predict Flood Risk — Rising Waters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}" />
+</head>
+<body>
+
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark"></span>
+        Rising&nbsp;Waters
+      </a>
+      <div class="nav-links">
+        <a class="btn btn-ghost" href="{{ url_for('home') }}">← Back home</a>
+      </div>
+    </nav>
+
+    <div class="form-shell">
+      <div class="eyebrow">Flood risk predictor</div>
+      <h1>Enter today's weather readings</h1>
+      <p class="hero-lede">
+        These five fields feed the trained XGBoost model directly. Values are
+        scaled with the same StandardScaler used during training, so enter raw
+        readings — no need to normalise anything yourself.
+      </p>
+
+      <form id="predict-form" method="POST" action="{{ url_for('predict') }}">
+        <div class="field-grid">
+          <div class="field">
+            <label for="Temp">Temperature (°C)</label>
+            <input type="number" step="any" id="Temp" name="Temp" placeholder="e.g. 29.4" required>
+            <span class="hint">Average daily temperature for the district</span>
+          </div>
+
+          <div class="field">
+            <label for="Humidity">Humidity (%)</label>
+            <input type="number" step="any" id="Humidity" name="Humidity" placeholder="e.g. 74.2" required>
+            <span class="hint">Relative humidity, 0–100</span>
+          </div>
+
+          <div class="field">
+            <label for="Cloud_Cover">Cloud cover (%)</label>
+            <input type="number" step="any" id="Cloud_Cover" name="Cloud_Cover" placeholder="e.g. 62.0" required>
+            <span class="hint">Sky covered by cloud, 0–100</span>
+          </div>
+
+          <div class="field">
+            <label for="Annual_Rainfall">Annual rainfall (mm)</label>
+            <input type="number" step="any" id="Annual_Rainfall" name="Annual_Rainfall" placeholder="e.g. 2100" required>
+            <span class="hint">Total rainfall recorded this year</span>
+          </div>
+
+          <div class="field">
+            <label for="Jun_Sep_Rainfall">June–September rainfall (mm)</label>
+            <input type="number" step="any" id="Jun_Sep_Rainfall" name="Jun_Sep_Rainfall" placeholder="e.g. 1350" required>
+            <span class="hint">Monsoon-season rainfall total</span>
+          </div>
+        </div>
+
+        {% if error %}
+        <div class="error-banner">{{ error }}</div>
+        {% endif %}
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Predict flood risk →</button>
+        </div>
+      </form>
+    </div>
+
+    <footer>
+      <span>Rising Waters — AI &amp; ML group project · Flood prediction system</span>
+      <span>Built with Flask · scikit-learn · XGBoost</span>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
