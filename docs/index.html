@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rising Waters — Flood Risk Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark"></span>
+        Rising Waters
+      </a>
+      <div class="nav-links">
+        <a class="btn btn-primary" href="#predictor">Predict risk</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">Flood early-warning · Static web deployment</div>
+        <h1>Know a flood is coming before the water rises.</h1>
+        <p class="hero-lede">
+          Rising Waters now runs as a fully static GitHub Pages site. Enter your district weather readings, and the browser uses the same trained model logic to classify flood risk instantly.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#predictor">Run a prediction →</a>
+          <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><b>5</b><span>weather inputs</span></div>
+          <div class="stat"><b>80.9%</b><span>model accuracy</span></div>
+          <div class="stat"><b>100%</b><span>static pages deploy</span></div>
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <div class="gauge-head">
+          <h3 style="margin:0;font-size:1rem;">Live flood gauge</h3>
+          <span id="gauge-live-value">58.0%</span>
+        </div>
+        <div class="gauge-well">
+          <div class="gauge-ticks">
+            <div>flood stage</div>
+            <div></div>
+            <div></div>
+            <div>baseline</div>
+          </div>
+          <div class="gauge-fill"></div>
+        </div>
+        <div class="gauge-foot">
+          <span>Simulated live readout</span>
+          <b>Static client-side model</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>Static model deployment without a Python backend.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Enter weather values</h3>
+          <p>Temperature, humidity, cloud cover, annual rainfall, and June–September rainfall for your district.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Browser evaluates the model</h3>
+          <p>The page applies the saved scaling and classification logic in JavaScript, so the site stays fully static.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Get an immediate risk verdict</h3>
+          <p>The page displays a flood risk result instantly, without calling any server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="predictor">
+      <div class="form-shell">
+        <div class="eyebrow">Flood risk predictor</div>
+        <h1>Enter today's weather readings</h1>
+        <p class="hero-lede">
+          This static GitHub Pages site uses preserved model coefficients and scaler values in the browser. Enter five readings and click Predict.
+        </p>
+
+        <form id="predict-form">
+          <div class="field-grid">
+            <div class="field">
+              <label for="Temp">Temperature (°C)</label>
+              <input type="number" step="any" id="Temp" name="Temp" placeholder="e.g. 29.4" required />
+              <span class="hint">Average daily temperature for the district</span>
+            </div>
+
+            <div class="field">
+              <label for="Humidity">Humidity (%)</label>
+              <input type="number" step="any" id="Humidity" name="Humidity" placeholder="e.g. 74.2" required />
+              <span class="hint">Relative humidity, 0–100</span>
+            </div>
+
+            <div class="field">
+              <label for="Cloud_Cover">Cloud cover (%)</label>
+              <input type="number" step="any" id="Cloud_Cover" name="Cloud_Cover" placeholder="e.g. 62.0" required />
+              <span class="hint">Sky covered by cloud, 0–100</span>
+            </div>
+
+            <div class="field">
+              <label for="Annual_Rainfall">Annual rainfall (mm)</label>
+              <input type="number" step="any" id="Annual_Rainfall" name="Annual_Rainfall" placeholder="e.g. 2100" required />
+              <span class="hint">Total rainfall recorded this year</span>
+            </div>
+
+            <div class="field">
+              <label for="Jun_Sep_Rainfall">June–September rainfall (mm)</label>
+              <input type="number" step="any" id="Jun_Sep_Rainfall" name="Jun_Sep_Rainfall" placeholder="e.g. 1350" required />
+              <span class="hint">Monsoon-season rainfall total</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Predict flood risk →</button>
+          </div>
+        </form>
+
+        <div class="error-banner hidden" id="form-error"></div>
+      </div>
+
+      <div class="result-shell hidden" id="result-shell">
+        <div class="result-badge" id="result-badge">✓</div>
+        <div class="eyebrow" style="text-align:center;">Model verdict</div>
+        <h1 id="result-title"></h1>
+        <p id="result-copy"></p>
+
+        <div class="readout" id="result-readout"></div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" id="reset-button" type="button">Run another reading</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Rising Waters — AI &amp; ML group project · Static GitHub Pages deployment</span>
+      <span>This page performs a browser-based flood risk estimate using preserved model logic.</span>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
